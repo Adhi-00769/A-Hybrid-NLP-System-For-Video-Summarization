@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Video Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube Video Summarizer</h1>
+        <form method="post" enctype="multipart/form-data">
+            <label>Paste YouTube URL:</label><br>
+            <input type="text" name="url" placeholder="https://youtube.com/..." style="width: 100%;"><br><br>
+
+            <label>Or upload a video file (MP4):</label><br>
+            <input type="file" name="file" accept="video/mp4"><br><br>
+
+            <button type="submit">Summarize</button>
+        </form>
+
+        {% if summary %}
+            <h2>Summary:</h2>
+            <p>{{ summary }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
